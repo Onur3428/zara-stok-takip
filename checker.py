@@ -399,12 +399,15 @@ def run_once(state_path, report=False, log=print, config_path="config.json"):
     if not config["urls"]:
         raise ValueError(f"{config_path} içinde ürün yok.")
     bot_api, chat_id = _load_telegram_settings()
-    if not bot_api or not chat_id:
-        raise ValueError("BOT_API ve CHAT_ID tanımlı değil.")
 
     state_path = os.path.abspath(state_path)
     sizes = config.get("sizes_to_check")
     notifier = StockNotifier(bot_api, chat_id, False, log)
+    if not bot_api or not chat_id:
+        # Still show the stock in the log, but save nothing: nobody has been told about it.
+        _check_all(config["urls"], sizes, notifier, log, None)
+        raise ValueError("BOT_API ve CHAT_ID tanımlı değil, Telegram mesajı gönderilemedi.")
+
     notifier.load(state_path)
     notifier.forget_missing(_item_keys(config["urls"], sizes))
     try:

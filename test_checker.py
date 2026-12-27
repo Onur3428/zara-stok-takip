@@ -141,6 +141,18 @@ class RunCheckerTest(unittest.TestCase):
             checker.run_checker(log=lambda _: None, items=[], sleep_min_seconds=1, sleep_max_seconds=1)
         create.assert_not_called()
 
+    def test_single_round_without_telegram_saves_nothing(self):
+        logs = []
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(checker, "_create_driver"), \
+                mock.patch.object(checker, "_load_telegram_settings", return_value=(None, None)), \
+                mock.patch.object(checker, "load_config", return_value={"urls": [self.ITEM]}), \
+                mock.patch.dict(checker.STOCK_READERS, zara=mock.Mock(return_value={"S": True})):
+            with self.assertRaises(ValueError):
+                checker.run_once(os.path.join(folder, "state.json"), log=logs.append)
+            self.assertEqual(os.listdir(folder), [])
+        self.assertTrue(any("S beden stokta" in line for line in logs))
+
     def test_rejects_bad_interval(self):
         for bounds in ((20, 5), (0, 5), ("abc", 5)):
             with self.assertRaises(ValueError):
