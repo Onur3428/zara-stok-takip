@@ -1,0 +1,11 @@
+{
+    "urls": [
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/yunlu-relaxed-fit-ceket-p02949002.html?v1=567530968",
+            "sizes": ["M"]
+        }
+    ],
+    "sleep_min_seconds": 500,
+    "sleep_max_seconds": 800
+}

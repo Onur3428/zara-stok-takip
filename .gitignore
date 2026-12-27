@@ -1,0 +1,33 @@
+# Local Python environments and secrets
+/env/
+/venv/
+/.venv/
+/.stockvenv/
+/.appBundling/
+.env
+.env.local
+
+# Python and test caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# PyInstaller build and release folders
+/build/
+/build-*/
+/dist/
+/dist-*/
+/release/
+/release-*/
+/.build-cache/
+
+# Local OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Announced items kept by "main.py --once"
+/state.json
