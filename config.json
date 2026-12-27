@@ -3,7 +3,58 @@
         {
             "store": "zara",
             "url": "https://www.zara.com/tr/tr/yunlu-relaxed-fit-ceket-p02949002.html?v1=567530968",
-            "sizes": ["M"]
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/yunlu-relaxed-fit-kaban-p08281615.html?v1=557384785",
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/yun-karisimli-regular-fit-hirka-p02893340.html?v1=556177528",
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/yun-karisimli-regular-fit-hirka-p02893340.html?v1=556955216",
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/100-yun-hafif-kazak-p02893366.html?v1=567146844",
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/uzun-kollu-supima--tisort-p01887429.html?v1=596518873",
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/pamuk---yun-karisimli-sac-orgulu-kazak-p09598333.html?v1=561140573",
+            "sizes": [
+                "M"
+            ]
+        },
+        {
+            "store": "zara",
+            "url": "https://www.zara.com/tr/tr/hard-rock-international--kontrast-t-shirt-p04233300.html?v1=569375527",
+            "sizes": [
+                "M"
+            ]
         }
     ],
     "sleep_min_seconds": 500,
