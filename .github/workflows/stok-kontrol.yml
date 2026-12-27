@@ -1,25 +1,12 @@
 name: Stok kontrol
-
 on:
-  schedule:
-    # Every 5 minutes (the shortest GitHub allows), off the full hour because GitHub delays runs most then.
-    - cron: "3-59/5 * * * *"
-  # "Run workflow" button: always sends the result to Telegram, to test the setup.
   workflow_dispatch:
-
 permissions:
   contents: read
-
-# Two runs at once would announce the same item twice.
-concurrency:
-  group: stok-kontrol
-
 jobs:
-  kontrol:
+  ara:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      SECRETS_SET: ${{ secrets.BOT_API != '' && secrets.CHAT_ID != '' }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,28 +14,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-          cache: pip
       - run: pip install -q -r requirements.txt
-
-      # What was already announced, carried over from the previous run.
-      - uses: actions/cache/restore@v6
-        with:
-          path: state.json
-          key: stok-durumu-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: stok-durumu-
-
-      # Until the secrets are added, scheduled runs skip this instead of failing every time.
-      - name: Stokları kontrol et
-        if: env.SECRETS_SET == 'true' || github.event_name == 'workflow_dispatch'
-        run: python main.py --once ${{ github.event_name == 'workflow_dispatch' && '--report' || '' }}
+      - run: python lookup.py
         env:
-          BOT_API: ${{ secrets.BOT_API }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
           CHROME_NO_SANDBOX: "1"
-          PYTHONUNBUFFERED: "1"
-
-      - uses: actions/cache/save@v6
-        if: always() && hashFiles('state.json') != ''
-        with:
-          path: state.json
-          key: stok-durumu-${{ github.run_id }}-${{ github.run_attempt }}
