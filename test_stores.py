@@ -1,5 +1,6 @@
-"""Run the Bershka and Mango readers in a real Chrome against small stand-in pages."""
+"""Run the store readers in a real Chrome against small stand-in pages."""
 
+import json
 import os
 import unittest
 from urllib.parse import quote
@@ -7,7 +8,7 @@ from urllib.parse import quote
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 
-from scraperHelpers import get_stock_bershka, get_stock_mango
+from scraperHelpers import get_stock_bershka, get_stock_mango, get_stock_zara
 
 
 def bershka_sizes(*sizes):
@@ -64,6 +65,28 @@ class StoreReaderTest(unittest.TestCase):
         ):
             with self.subTest(text=text):
                 self.assertEqual(self.read(get_stock_mango, page.format(attributes, text), ["-"]), {"-": expected})
+
+    def test_zara_reads_only_the_linked_colour(self):
+        def variant(colour, v1, size, state):
+            url = f"https://www.zara.com/tr/tr/x-p1.html?v1={v1}"
+            return {"color": colour, "size": size, "offers": {"url": url, "availability": f"https://schema.org/{state}"}}
+
+        product = {"@type": "ProductGroup", "hasVariant": [
+            variant("Siyah", 1, "M (US M)", "InStock"), variant("Gri", 2, "M (US M)", "OutOfStock"),
+            variant("Siyah", 1, "L (US L)", "OutOfStock"), variant("Gri", 2, "L (US L)", "LimitedAvailability"),
+        ]}
+        page = "data:text/html;charset=utf-8," + quote(
+            f'<script type="application/ld+json">{json.dumps(product)}</script>'
+        )
+        for query, expected in (
+            ("?v1=1", {"M": True, "L": False}),
+            ("?v1=2", {"M": False, "L": True}),
+            ("?v1=3", {"M": None, "L": None}),
+            ("", {"M": None, "L": None}),
+        ):
+            with self.subTest(query=query):
+                self.driver.get(page + query)
+                self.assertEqual(get_stock_zara(self.driver, ["M", "L"], log=lambda _: None, timeout=0.5), expected)
 
     def test_blocked_page_is_unknown(self):
         self.assertEqual(self.read(get_stock_mango, "<title>Access Denied</title>", ["S"]), {"S": None})

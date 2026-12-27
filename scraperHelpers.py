@@ -154,9 +154,14 @@ for (const script of document.querySelectorAll('script[type="application/ld+json
 if (products.length !== 1) return [];
 const product = products[0];
 const variants = [product.hasVariant || product].flat();
-if (new Set(variants.map(v => v.color)).size > 1) return [];
+// With several colours listed, keep the one this link is for: "v1" identifies it in every offer URL.
+const colour = url => { try { return new URL(url, location.href).searchParams.get('v1'); } catch { return null; } };
+const severalColours = new Set(variants.map(v => v.color)).size > 1;
+const wanted = new URLSearchParams(location.search).get('v1');
+if (severalColours && !wanted) return [];
 for (const variant of variants) {
     for (const offer of [variant.offers || []].flat()) {
+        if (severalColours && (!offer.url || colour(offer.url) !== wanted)) continue;
         const size = offer.size ?? variant.size;
         if (Array.isArray(size) || offer['@type'] === 'AggregateOffer') continue;
         rows.push([String(size?.name ?? size ?? ''), offer.availability?.split('/').pop()]);
